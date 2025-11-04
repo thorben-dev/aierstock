@@ -98,7 +98,14 @@ const Hero = styled.section`
     overflow: hidden;
 `;
 
-const Bg = styled.img`
+/* Hero ist Above-the-Fold: hohe Priorität + async Decoding
+   -> schnellere LCP ohne Lazy-Blocker */
+const Bg = styled.img.attrs({
+    loading: "eager",
+    decoding: "async",
+    fetchpriority: "high",
+    sizes: "100vw",
+})`
     position: absolute; inset: 0;
     width: 100%; height: 110%;
     object-fit: cover;

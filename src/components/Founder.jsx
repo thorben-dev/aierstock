@@ -17,7 +17,11 @@ export default function FounderSection({
         <Wrap ref={ref}>
             <Container>
                 <Media $in={inView}>
-                    <Img src={image} alt="Tim Aierstock – Gründer von Taurus Media" />
+                    <Img
+                        src={image}
+                        alt="Tim Aierstock – Gründer von Taurus Media"
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                    />
                 </Media>
 
                 <Text $in={inView}>
@@ -65,105 +69,110 @@ export default function FounderSection({
 
 /* ---------- Animations ---------- */
 const rise = keyframes`
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
 `;
 
 const zoom = keyframes`
-  from { opacity: 0; transform: scale(1.05); }
-  to   { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: scale(1.05); }
+    to   { opacity: 1; transform: scale(1); }
 `;
 
 /* ---------- Styles ---------- */
 const Wrap = styled.section`
-  position: relative;
-  padding: ${({ theme }) => theme.spacing(14)} 0;
-  background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text};
+    position: relative;
+    padding: ${({ theme }) => theme.spacing(14)} 0;
+    background: ${({ theme }) => theme.colors.background};
+    color: ${({ theme }) => theme.colors.text};
 `;
 
 const Container = styled.div`
-  max-width: ${({ theme }) => theme.container.max};
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.container.gutter};
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: ${({ theme }) => theme.spacing(8)};
-  align-items: center;
+    max-width: ${({ theme }) => theme.container.max};
+    margin: 0 auto;
+    padding: 0 ${({ theme }) => theme.container.gutter};
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: ${({ theme }) => theme.spacing(8)};
+    align-items: center;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.lg}) {
-    grid-template-columns: 1fr;
-  }
+    @media (max-width: ${({ theme }) => theme.breakpoints.lg}) {
+        grid-template-columns: 1fr;
+    }
 `;
 
 const Media = styled.figure`
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  transform-origin: center;
-  opacity: 0;
-  transform: scale(1.05);
-  ${({ $in }) =>
-    $in &&
-    css`
-      animation: ${zoom} 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    `}
+    margin: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    transform-origin: center;
+    opacity: 0;
+    transform: scale(1.05);
+    ${({ $in }) =>
+            $in &&
+            css`
+                animation: ${zoom} 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+            `}
 `;
 
-const Img = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  aspect-ratio: 4 / 5;
+/* Native Lazy-Loading + async Decoding + niedrige Priorität (unterhalb der Falz) */
+const Img = styled.img.attrs({
+    loading: "lazy",
+    decoding: "async",
+    fetchpriority: "low",
+})`
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 4 / 5;
 `;
 
 const Text = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing(4)};
-  opacity: 0;
-  ${({ $in }) =>
-    $in &&
-    css`
-      animation: ${rise} 0.8s ease both 0.3s;
-    `}
+    display: flex;
+    flex-direction: column;
+    gap: ${({ theme }) => theme.spacing(4)};
+    opacity: 0;
+    ${({ $in }) =>
+            $in &&
+            css`
+                animation: ${rise} 0.8s ease both 0.3s;
+            `}
 `;
 
 const Eyebrow = styled.div`
-  color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.primary};
+    font-size: ${({ theme }) => theme.fontSizes.sm};
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 `;
 
 const Title = styled.h2`
-  margin: 0;
-  color: ${({ theme }) => theme.colors.white};
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: ${({ theme }) => theme.lineHeights.h};
+    margin: 0;
+    color: ${({ theme }) => theme.colors.white};
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: ${({ theme }) => theme.lineHeights.h};
 `;
 
 const Accent = styled.span`
-  color: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.primary};
 `;
 
 const Intro = styled.p`
-  margin: 0;
-  color: ${({ theme }) => theme.colors.textMuted};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  line-height: ${({ theme }) => theme.lineHeights.body};
+    margin: 0;
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.lg};
+    line-height: ${({ theme }) => theme.lineHeights.body};
 `;
 
 const Story = styled.div`
-  display: grid;
-  gap: ${({ theme }) => theme.spacing(3)};
-  p {
-    margin: 0;
-    color: ${({ theme }) => theme.colors.text};
-    line-height: ${({ theme }) => theme.lineHeights.body};
-  }
+    display: grid;
+    gap: ${({ theme }) => theme.spacing(3)};
+    p {
+        margin: 0;
+        color: ${({ theme }) => theme.colors.text};
+        line-height: ${({ theme }) => theme.lineHeights.body};
+    }
 `;

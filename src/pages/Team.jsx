@@ -19,7 +19,6 @@ export default function TeamPage({ slides = DEFAULT_SLIDES }) {
             <FounderSection />
 
             <TeamMembers />
-
         </>
     );
 }
@@ -46,7 +45,15 @@ function TeamHero({ slides = DEFAULT_SLIDES, interval = 6000, pauseOnHover = fal
             onMouseLeave={() => pauseOnHover && setPaused(false)}
         >
             {slides.map((src, i) => (
-                <BgImage key={i} src={src} alt="" aria-hidden="true" $active={i === index} />
+                <BgImage
+                    key={i}
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    $active={i === index}
+                    $eager={i === 0}                // Erste Slide = LCP: eager + high priority
+                    sizes="100vw"
+                />
             ))}
             <Overlay />
             <Inner>
@@ -80,7 +87,13 @@ const HeroWrap = styled.section`
     padding: 0 ${({ theme }) => theme.container.gutter};
 `;
 
-const BgImage = styled.img`
+/* Native Lazy-Loading + async Decoding
+   Erste Slide: eager + fetchpriority=high */
+const BgImage = styled.img.attrs(({ $eager }) => ({
+    loading: $eager ? "eager" : "lazy",
+    decoding: "async",
+    fetchpriority: $eager ? "high" : "low",
+}))`
     position: absolute;
     inset: 0;
     width: 100%;
@@ -121,12 +134,12 @@ const Title = styled.h1`
 `;
 
 const Sub = styled.p`
-  margin: 0;
-  color: ${({ theme }) => theme.colors.textMuted};
-  font-size: clamp(15px, 2vw, 18px);
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  max-width: 760px;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    margin: 0;
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: ${({ theme }) => theme.lineHeights.body};
+    max-width: 760px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
 `;
 
 /* =================== Placeholder-Section =================== */

@@ -44,7 +44,12 @@ export default function BlogSection({
                 {posts.map((p, i) => {
                     const content = (
                         <Card $grayscale={p.grayscale}>
-                            <Img src={p.image} alt={p.title} />
+                            <Img
+                                src={p.image}
+                                alt={p.title}
+                                // sizes unterstützt das richtige Source-Picking je Breakpoint
+                                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                            />
                             <Shade />
                             <Meta>
                                 <DateBadge>{formatDate(p.date)}</DateBadge>
@@ -167,7 +172,12 @@ const Card = styled.article`
   `}
 `;
 
-const Img = styled.img`
+/* Native Lazy-Loading + async Decoding + geringere Fetch-Priorität */
+const Img = styled.img.attrs({
+    loading: "lazy",
+    decoding: "async",
+    fetchpriority: "low",
+})`
     position: absolute;
     inset: 0;
     width: 100%;

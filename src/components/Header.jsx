@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
-import LogoSrc from "../Logo.svg";
+import LogoSrc from "../logo.svg";
 
 export default function Header() {
     const [open, setOpen] = useState(false);

@@ -36,8 +36,14 @@ export default function AboutSection({
                     </TextPanel>
 
                     <MediaPanel>
-                        <ImgWrap $in={inView}>
-                            <img src={image} alt="" aria-hidden="true" />
+                        <ImgWrap>
+                            <MediaImg
+                                src={image}
+                                alt=""
+                                aria-hidden="true"
+                                $in={inView}
+                                sizes="(min-width: 1024px) 50vw, 100vw"
+                            />
                         </ImgWrap>
                     </MediaPanel>
                 </ContentGrid>
@@ -210,28 +216,34 @@ const ImgWrap = styled.div`
     position: relative;
     width: 100%;
     height: 100%;
-    max-height: 520px; 
+    max-height: 520px;
     min-height: 420px;
     overflow: hidden;
-
-    img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-
-        opacity: 0;
-        transform: scale(1.045) translateY(8px);
-        ${({ $in }) =>
-                $in &&
-                css`
-                    animation: ${fadeIn} 0.35s ease both,
-                    ${parallaxZoom} 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-                `}
-    }
 
     @media (max-width: ${({ theme }) => theme.breakpoints.lg}) {
         max-height: 380px;
         min-height: 300px;
     }
+`;
+
+/* Native Lazy-Loading + async Decoding + niedrigere Fetch-Priorität */
+const MediaImg = styled.img.attrs({
+    loading: "lazy",
+    decoding: "async",
+    fetchpriority: "low",
+})`
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  opacity: 0;
+  transform: scale(1.045) translateY(8px);
+
+  ${({ $in }) =>
+    $in &&
+    css`
+      animation: ${fadeIn} 0.35s ease both,
+        ${parallaxZoom} 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    `}
 `;

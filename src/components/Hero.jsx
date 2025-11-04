@@ -5,7 +5,13 @@ import HeroImg from "../assets/samuele-errico-piccarini-FMbWFDiVRPs-unsplash 1.s
 export default function Hero() {
     return (
         <HeroWrap>
-            <BgImage src={HeroImg} alt="" aria-hidden="true" />
+            <BgImage
+                src={HeroImg}
+                alt=""
+                aria-hidden="true"
+                // sizes hilft dem Browser beim Ressourcen-Management
+                sizes="100vw"
+            />
             <Overlay />
             <Inner>
                 <Title>Servus, Grüezi und Hallo.</Title>
@@ -29,7 +35,6 @@ const HeroWrap = styled.section`
     place-items: center;
     text-align: center;
     padding: 0 ${({ theme }) => theme.container.gutter};
-
     overflow: hidden;
 
     @media (max-width: ${({ theme }) => theme.breakpoints.md}) {
@@ -38,7 +43,12 @@ const HeroWrap = styled.section`
     }
 `;
 
-const BgImage = styled.img`
+// Native Lazy-Loading + asynchrones Decoding + niedrigere Fetch-Priorität
+const BgImage = styled.img.attrs({
+    loading: "lazy",
+    decoding: "async",
+    fetchpriority: "low",
+})`
     position: absolute;
     inset: 0;
     width: 100%;

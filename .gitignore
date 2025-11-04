@@ -21,3 +21,21 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# IDE/Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+
+# weitere Builds/Caches (falls genutzt)
+dist/
+.cache/
+.temp/
+
+# Env/Secrets (generisch)
+.env
+.env.*
+!.env.example
